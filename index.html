@@ -438,5 +438,18 @@
   if(!document.body.classList.contains('planet-mode')) window.__loadApp();
 })();</script>
 
+<script id="idle-prefetch-classic">/* low-priority warm-up for the classic page, after planet is ready */
+try {
+  setTimeout(function () {
+    var b = document.body;
+    if (!b.classList.contains('planet-mode') || !b.classList.contains('planet-ready')) return;
+    var c = navigator.connection;
+    if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
+    ['app.css','app.js'].forEach(function (u) {
+      try { fetch(u, {priority: 'low'}).catch(function () {}); } catch (e) {}
+    });
+  }, 4000);
+} catch (e) {}
+</script>
 </body>
 </html>
