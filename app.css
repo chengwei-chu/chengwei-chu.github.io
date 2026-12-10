@@ -1151,7 +1151,10 @@ html.rm #planet,html.rm #planet *{transition:none !important}
   #hdr .nav{gap:13px;padding:0 12px;max-width:calc(100vw - 92px);overflow-x:auto;scrollbar-width:none}
   #hdr .nav::-webkit-scrollbar{display:none}
   #hdr .nav a{font-size:8.5px;letter-spacing:.06em}
-  .pl-top{padding:14px 16px}
+  .pl-top{padding:14px 16px;flex-wrap:wrap;align-items:flex-start;gap:6px}
+  .pl-actions{width:100%;justify-content:flex-start;gap:6px;margin-top:4px}
+  .pl-actions .pl-ghost{height:32px;padding:0 10px;font-size:9px;letter-spacing:.05em}
+  .pl-actions .pl-ghost span{font-size:9px}
   .pl-id span:last-child{display:none}
   .pl-copy{left:16px;right:16px;bottom:52px;top:auto;max-width:none}
   .pl-sub{max-width:none}

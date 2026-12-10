@@ -1137,7 +1137,7 @@ function frame(now) {
 }
 
 function enterClassic() {
-  if (!window.__classicLoaded) { window.__loadApp ? window.__loadApp(function(){ enterClassic(); }) : null; return; }
+  if (!window.__classicLoaded) { window.__fromPlanet = true; window.__loadApp ? window.__loadApp(function(){ enterClassic(); }) : null; return; }
   saveScene();
   closeCard();
   document.body.classList.remove('planet-mode', 'planet-play', 'planet-intro', 'planet-card');

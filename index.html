@@ -409,5 +409,21 @@
 <script type="module" src="./planet-app.js"></script>
 <noscript><style>#ld,#planet{display:none!important}</style></noscript>
 <script>(function(){window.__classicLoaded=false;function loadApp(cb){if(window.__classicLoaded){if(cb)cb();return;}var s=document.getElementById("app-js");if(!s){s=document.createElement("script");s.id="app-js";s.src="./app.js";s.onload=function(){window.__classicLoaded=true;if(window.__appRetry){var f=window.__appRetry;window.__appRetry=null;f();}};window.__appRetry=cb||null;document.body.appendChild(s);}else if(cb){window.__appRetry=cb;}}window.__loadApp=function(cb){loadApp(cb);};if(!document.body.classList.contains("planet-mode"))loadApp();})();</script>
+<script>
+/* warm the classic bundle after the planet is interactive, so the first click is instant */
+(function(){
+  var done=false;
+  function warm(){
+    if(done||window.__classicLoaded)return; done=true;
+    var l=document.createElement('link'); l.rel='preload'; l.as='script'; l.href='./app.js';
+    document.head.appendChild(l);
+  }
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      if ('requestIdleCallback' in window) requestIdleCallback(warm, {timeout:6000}); else warm();
+    }, 4000);
+  });
+})();
+</script>
 </body>
 </html>

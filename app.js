@@ -1306,6 +1306,14 @@ window.__mons = {
 };
 
 function start(){
+  if (window.__fromPlanet){
+    if (ld && ld.parentNode) ld.parentNode.removeChild(ld);
+    initStory();
+    layout();
+    revealAll();
+    setTimeout(layout, 260);
+    return;
+  }
   boot();
   initStory();
 }
