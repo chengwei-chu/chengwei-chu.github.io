@@ -2,4 +2,4 @@
 
 Website: **https://chengwei-chu.github.io/**
 
-This repository only publishes the static site. The page is a single self-contained `index.html` — all fonts, images and scripts are embedded, so no build step is needed to view it.
+Static site: `index.html` plus cacheable CSS/JS assets (`app.css`, `app.js`, `three.module.js`, `planet-app.js`). No build step is needed to view it.
