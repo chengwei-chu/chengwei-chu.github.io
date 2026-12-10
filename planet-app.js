@@ -1126,11 +1126,13 @@ function frame(now) {
 }
 
 function enterClassic() {
-  if (!window.__classicLoaded) { window.__fromPlanet = true; window.__loadApp ? window.__loadApp(function(){ enterClassic(); }) : null; return; }
+  window.__fromPlanet = true;
+  if (!window.__classicLoaded) { window.__loadApp ? window.__loadApp(function(){ enterClassic(); }) : null; return; }
   saveScene();
   closeCard();
   document.body.classList.remove('planet-mode', 'planet-play', 'planet-intro', 'planet-card');
   document.documentElement.classList.remove('planet-mode');
+  if (window.__initClassicPage && !window.__classicInited) window.__initClassicPage(true);
   document.body.classList.add('planet-leaving');
   el('planet')?.classList.add('is-out');
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
@@ -1138,6 +1140,7 @@ function enterClassic() {
   setTimeout(() => {
     document.body.classList.remove('planet-leaving');
     el('planet')?.classList.remove('is-ready', 'is-out');
+    if (el('planet')) el('planet').style.display = 'none';
     jumpTop();
   }, 720);
   stopLoop();
