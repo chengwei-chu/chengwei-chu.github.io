@@ -746,9 +746,20 @@ function init() {
   introStart = performance.now(); lastInput = performance.now();
   {
     const overlay = el('pl-intro');
-    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-    introPlayed = true; introFly = 1; growT = 1.2;
-    document.body.classList.add('planet-entered');
+    if (!introPlayed) {
+      introPlayed = true; introFly = 0;
+      document.body.classList.add('planet-flying');
+      setTimeout(() => overlay && overlay.classList.add('is-out'), 1650);
+      setTimeout(() => {
+        if (overlay) overlay.classList.add('is-hidden');
+        document.body.classList.remove('planet-flying');
+        document.body.classList.add('planet-entered');
+        growT = 1.2;
+      }, 2400);
+    } else {
+      if (overlay) overlay.classList.add('is-hidden');
+      introFly = 1;
+    }
   }
   introStart = performance.now(); lastInput = performance.now();
   startLoop();
@@ -1126,13 +1137,11 @@ function frame(now) {
 }
 
 function enterClassic() {
-  window.__fromPlanet = true;
   if (!window.__classicLoaded) { window.__loadApp ? window.__loadApp(function(){ enterClassic(); }) : null; return; }
   saveScene();
   closeCard();
   document.body.classList.remove('planet-mode', 'planet-play', 'planet-intro', 'planet-card');
   document.documentElement.classList.remove('planet-mode');
-  if (window.__initClassicPage && !window.__classicInited) window.__initClassicPage(true);
   document.body.classList.add('planet-leaving');
   el('planet')?.classList.add('is-out');
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
@@ -1140,7 +1149,6 @@ function enterClassic() {
   setTimeout(() => {
     document.body.classList.remove('planet-leaving');
     el('planet')?.classList.remove('is-ready', 'is-out');
-    if (el('planet')) el('planet').style.display = 'none';
     jumpTop();
   }, 720);
   stopLoop();

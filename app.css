@@ -1002,7 +1002,6 @@ body.planet-play #pl-overview{display:inline-flex}
 .pl-copy h1 .dot{color:var(--red)}
 .pl-sub{margin:18px 0 24px;max-width:35ch;font-size:clamp(14.5px,1.15vw,17px);line-height:1.62;color:rgba(242,239,230,.84);font-weight:300}
 .pl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#planet .pl-row{gap:14px}
 .pl-ghost--dark{background:rgba(12,12,17,.5);color:rgba(242,239,230,.9)}
 .pl-enter:hover{transform:translateY(-1px)}
 #pl-intro{
@@ -1032,7 +1031,7 @@ body.planet-entered #planet-labels{animation:plFade .9s ease .45s both}
 @keyframes plFade{from{opacity:0}to{opacity:1}}
 
 /* walking + places UI */
-.pl-actions{display:flex;gap:8px;align-items:center;position:relative;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s}
+.pl-actions{display:flex;gap:8px;align-items:center;position:relative;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
 body.planet-play .pl-actions{opacity:1;visibility:visible}
 .pl-places{
   position:absolute;right:0;top:calc(100% + 10px);z-index:6;min-width:248px;padding:6px;
@@ -1152,10 +1151,7 @@ html.rm #planet,html.rm #planet *{transition:none !important}
   #hdr .nav{gap:13px;padding:0 12px;max-width:calc(100vw - 92px);overflow-x:auto;scrollbar-width:none}
   #hdr .nav::-webkit-scrollbar{display:none}
   #hdr .nav a{font-size:8.5px;letter-spacing:.06em}
-  .pl-top{padding:14px 16px;flex-wrap:wrap;align-items:flex-start;gap:6px}
-  .pl-actions{width:100%;justify-content:flex-start;gap:6px;margin-top:4px}
-  .pl-actions .pl-ghost{height:32px;padding:0 10px;font-size:9px;letter-spacing:.05em}
-  .pl-actions .pl-ghost span{font-size:9px}
+  .pl-top{padding:14px 16px}
   .pl-id span:last-child{display:none}
   .pl-copy{left:16px;right:16px;bottom:52px;top:auto;max-width:none}
   .pl-sub{max-width:none}
