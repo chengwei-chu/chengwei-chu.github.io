@@ -426,17 +426,20 @@
   if(!document.body.classList.contains('planet-mode')) window.__loadApp();
 })();</script>
 
-<script id="idle-prefetch-classic">/* low-priority warm-up for the classic page, after planet is ready */
+<script id="idle-prefetch-classic">/* low-priority warm-up for classic, only after planet is ready */
 try {
-  setTimeout(function () {
+  var warmed = false;
+  function warmClassic() {
+    if (warmed) return;
     var b = document.body;
-    if (!b.classList.contains('planet-mode') || !b.classList.contains('planet-ready')) return;
+    if (!b.classList.contains('planet-mode')) return;
+    if (!b.classList.contains('planet-ready')) { setTimeout(warmClassic, 400); return; }
     var c = navigator.connection;
     if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
-    ['app.js?v=20261211a'].forEach(function (u) {
-      try { fetch(u, {priority: 'low'}).catch(function () {}); } catch (e) {}
-    });
-  }, 1200);
+    warmed = true;
+    try { fetch('app.js?v=20261211a', { priority: 'low' }).catch(function () {}); } catch (e) {}
+  }
+  setTimeout(warmClassic, 1200);
 } catch (e) {}
 </script>
 </body>
