@@ -6,7 +6,7 @@
 <title>Chengwei Chu — AI Engineer</title>
 <meta name="description" content="Chengwei Chu — AI application engineer in Shanghai. Agent systems, RAG, multimodal vision, and agent security. Hover to unmask.">
 <meta name="theme-color" content="#E6E8EA">
-<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./app.css?v=20261210b">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <link rel="modulepreload" href="./planet-app.js"><link rel="modulepreload" href="./three.module.js">
 </head>
@@ -419,7 +419,7 @@
     if(jsReady)return;
     var s=document.getElementById('app-js');
     if(!s){
-      s=document.createElement('script'); s.id='app-js'; s.src='./app.js';
+      s=document.createElement('script'); s.id='app-js'; s.src='./app.js?v=20261210b';
       s.onload=function(){jsReady=true;fire();};
       s.onerror=function(){window.__appLoadFailed=true;};
       document.body.appendChild(s);
