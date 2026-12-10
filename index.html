@@ -6,7 +6,7 @@
 <title>Chengwei Chu — AI Engineer</title>
 <meta name="description" content="Chengwei Chu — AI application engineer in Shanghai. Agent systems, RAG, multimodal vision, and agent security. Hover to unmask.">
 <meta name="theme-color" content="#E6E8EA">
-<link rel="stylesheet" href="./planet.css">
+<link rel="stylesheet" href="./app.css">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <link rel="modulepreload" href="./planet-app.js"><link rel="modulepreload" href="./three.module.js">
 </head>
@@ -408,22 +408,13 @@
 <noscript><style>#ld,#planet{display:none!important}</style></noscript>
 <script>(function(){
   window.__classicLoaded=false;
-  var cssReady=false, jsReady=false, waitingCb=null, started=false;
+  var cssReady=true, jsReady=false, waitingCb=null, started=false;
   function fire(){
     if(started||!cssReady||!jsReady)return;
     started=true; window.__classicLoaded=true;
     var cb=waitingCb; waitingCb=null; if(cb)cb();
   }
-  function loadCss(){
-    if(cssReady)return;
-    var l=document.getElementById('classic-css');
-    if(!l){
-      l=document.createElement('link'); l.id='classic-css'; l.rel='stylesheet'; l.href='./app.css';
-      l.onload=function(){cssReady=true;fire();};
-      l.onerror=function(){cssReady=true;fire();};
-      document.head.appendChild(l);
-    } else cssReady=true;
-  }
+  function loadCss(){ /* full app.css is loaded by the main <link> */ cssReady=true; }
   function loadJs(){
     if(jsReady)return;
     var s=document.getElementById('app-js');
@@ -445,7 +436,7 @@ try {
     if (!b.classList.contains('planet-mode') || !b.classList.contains('planet-ready')) return;
     var c = navigator.connection;
     if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
-    ['app.css','app.js'].forEach(function (u) {
+    ['app.js'].forEach(function (u) {
       try { fetch(u, {priority: 'low'}).catch(function () {}); } catch (e) {}
     });
   }, 4000);
