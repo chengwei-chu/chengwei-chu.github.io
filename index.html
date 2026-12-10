@@ -418,11 +418,13 @@
     var l=document.createElement('link'); l.rel='preload'; l.as='script'; l.href='./app.js';
     document.head.appendChild(l);
   }
-  window.addEventListener('load', function(){
+  var timer = setInterval(function(){
+    if (!document.body || !document.body.classList.contains('planet-ready')) return;
+    clearInterval(timer);
     setTimeout(function(){
-      if ('requestIdleCallback' in window) requestIdleCallback(warm, {timeout:6000}); else warm();
-    }, 4000);
-  });
+      if ('requestIdleCallback' in window) requestIdleCallback(warm, {timeout:4000}); else warm();
+    }, 1200);
+  }, 500);
 })();
 </script>
 </body>
