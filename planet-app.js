@@ -746,20 +746,9 @@ function init() {
   introStart = performance.now(); lastInput = performance.now();
   {
     const overlay = el('pl-intro');
-    if (!introPlayed) {
-      introPlayed = true; introFly = 0;
-      document.body.classList.add('planet-flying');
-      setTimeout(() => overlay && overlay.classList.add('is-out'), 1650);
-      setTimeout(() => {
-        if (overlay) overlay.classList.add('is-hidden');
-        document.body.classList.remove('planet-flying');
-        document.body.classList.add('planet-entered');
-        growT = 1.2;
-      }, 2400);
-    } else {
-      if (overlay) overlay.classList.add('is-hidden');
-      introFly = 1;
-    }
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    introPlayed = true; introFly = 1; growT = 1.2;
+    document.body.classList.add('planet-entered');
   }
   introStart = performance.now(); lastInput = performance.now();
   startLoop();
