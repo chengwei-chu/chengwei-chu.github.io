@@ -1137,6 +1137,7 @@ function frame(now) {
 }
 
 function enterClassic() {
+  if (!window.__classicLoaded) { window.__loadApp ? window.__loadApp(function(){ enterClassic(); }) : null; return; }
   saveScene();
   closeCard();
   document.body.classList.remove('planet-mode', 'planet-play', 'planet-intro', 'planet-card');
@@ -1154,6 +1155,7 @@ function enterClassic() {
 }
 
 function enterPlanet() {
+  var plEl = el('planet'); if (plEl) plEl.style.display = '';
   if (!started) { try { init(); } catch (err) { console.error('[planet]', err); document.body.classList.remove('planet-mode'); return; } }
   document.body.classList.remove('planet-leaving', 'planet-card');
   document.body.classList.add('planet-mode');

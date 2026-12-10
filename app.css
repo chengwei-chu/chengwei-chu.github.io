@@ -1161,3 +1161,10 @@ html.rm #planet,html.rm #planet *{transition:none !important}
   .pl-label span{display:none}
   .pl-enter{font-size:10px;padding:11px 18px}
 }
+
+#boot-wait{position:fixed;inset:0;z-index:9999;display:none;background:var(--bg,#e6e8ea);align-items:center;justify-content:center;font:500 12px/1.6 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:#767b80;text-transform:none}
+#boot-wait .bw-dot{width:7px;height:7px;border-radius:50%;background:#d33a3a;margin-right:12px;animation:bwp 1s ease-in-out infinite alternate}
+@keyframes bwp{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+body.planet-mode #boot-wait{display:flex}
+body.planet-ready #boot-wait{display:none}
+body.planet-mode #planet{opacity:1!important}
