@@ -1323,7 +1323,13 @@ window.__initClassicPage = initClassicPage;
 
 function start(){
   if (window.__fromPlanet){
-    if (document.body.classList.contains('planet-mode')) { window.__classicPending = true; return; }
+    if (document.body.classList.contains('planet-mode')){
+      /* handoff was initiated while planet was still visible: finish it here instead of waiting forever */
+      document.body.classList.remove('planet-mode','planet-play','planet-intro','planet-card');
+      document.documentElement.classList.remove('planet-mode');
+      var pl = document.getElementById('planet'); if (pl) pl.style.display = 'none';
+      window.__classicPending = false;
+    }
     initClassicPage(true);
     return;
   }
