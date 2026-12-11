@@ -38,6 +38,7 @@ body.planet-ready #planet-canvas{opacity:1}
 /* decide the opening mode before paint; classic keeps a blocking stylesheet,
    planet loads app.css asynchronously so the red loader can paint at once */
 (function(){
+  window.__t0 = performance.now();
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canWebGL = false;
   try {
@@ -47,7 +48,7 @@ body.planet-ready #planet-canvas{opacity:1}
   var importmapOK = !!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'));
   var usePlanet = !location.hash && !/[?&]classic/.test(location.search) && !reduced && canWebGL && importmapOK;
   window.__usePlanet = usePlanet;
-  var href = './app.css?v=20261212c';
+  var href = './app.css?v=20261212d';
   try {
     if (!usePlanet) {
       document.write('<link rel="stylesheet" href="' + href + '">');
@@ -98,7 +99,7 @@ body.planet-ready #planet-canvas{opacity:1}
       if (document.body.classList.contains('planet-mode') && !document.body.classList.contains('planet-ready')) {
         window.__planetFallback();
       }
-    }, 15000);
+    }, 30000);
   } catch (e) {}
 })();
 </script>
@@ -486,7 +487,7 @@ body.planet-ready #planet-canvas{opacity:1}
     location.href = location.pathname + '?classic=1#about';
   }, true);
 })();</script>
-<script src="./app.js?v=20261212c" defer></script>
+<script src="./app.js?v=20261212d" defer></script>
 <script>(function(){
   /* the classic bundle now always loads (small); this shim keeps the
      planet -> classic handoff API and pulls the contour texture on demand */
@@ -494,7 +495,7 @@ body.planet-ready #planet-canvas{opacity:1}
   function loadContour(){
     if (document.getElementById('classic-contour')) return;
     var l = document.createElement('link');
-    l.id = 'classic-contour'; l.rel = 'stylesheet'; l.href = './contour.css?v=20261212c';
+    l.id = 'classic-contour'; l.rel = 'stylesheet'; l.href = './contour.css?v=20261212d';
     document.head.appendChild(l);
   }
   window.__loadApp = function(cb){
@@ -508,24 +509,31 @@ body.planet-ready #planet-canvas{opacity:1}
   };
   if (!document.body.classList.contains('planet-mode')) window.__loadApp();
 })();</script>
-<script type="module" src="./planet-app.js?v=20261212c"></script>
+<script type="module" src="./planet-app.js?v=20261212d" onerror="try{window.__planetFallback&&window.__planetFallback()}catch(e){}"></script>
 <noscript><style>#ld,#planet{display:none!important}</style></noscript>
 
 
-<script id="idle-prefetch-classic">/* warm the classic-only texture after the planet is up */
+<script id="idle-prefetch-classic">/* warm classic assets (contour texture + hero portraits) once the planet is up */
 try {
-  function warmContour() {
+  function warmClassic() {
     var b = document.body;
     if (!b.classList.contains('planet-mode')) return;
-    if (!b.classList.contains('planet-ready')) { setTimeout(warmContour, 600); return; }
+    if (!b.classList.contains('planet-ready')) { setTimeout(warmClassic, 600); return; }
     var c = navigator.connection;
-    if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
-    if (document.getElementById('contour-prefetch')) return;
-    var l = document.createElement('link');
-    l.id = 'contour-prefetch'; l.rel = 'prefetch'; l.href = './contour.css?v=20261212c';
-    document.head.appendChild(l);
+    if (c && c.saveData) return;
+    if (!document.getElementById('contour-prefetch')) {
+      var l = document.createElement('link');
+      l.id = 'contour-prefetch'; l.rel = 'prefetch'; l.href = './contour.css?v=20261212d';
+      document.head.appendChild(l);
+    }
+    /* preload the two overlapping hero portraits so "Classic site" opens instantly */
+    var m = document.getElementById('modelImg');
+    if (m && !m.getAttribute('src') && m.getAttribute('data-src')) m.src = m.getAttribute('data-src');
+    var bimg = new Image();
+    bimg.crossOrigin = 'anonymous';
+    bimg.src = './assets/hero/hero-b.webp';
   }
-  setTimeout(warmContour, 1800);
+  setTimeout(warmClassic, 1200);
 } catch (e) {}
 </script>
 </body>

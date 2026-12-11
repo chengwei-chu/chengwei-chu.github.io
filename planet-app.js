@@ -749,9 +749,21 @@ function init() {
   introStart = performance.now(); lastInput = performance.now();
   {
     const overlay = el('pl-intro');
-    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-    introPlayed = true; introFly = 1; growT = 1.2;
-    document.body.classList.add('planet-entered');
+    const reveal = () => {
+      if (overlay && overlay.parentNode) {
+        overlay.style.opacity = '0';
+        setTimeout(() => { if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 800);
+      }
+      introPlayed = true; introFly = 1; growT = 1.2;
+      document.body.classList.add('planet-entered');
+    };
+    /* let the red loader always play its full ~1.9s animation before revealing,
+       so a cached (fast) reload no longer makes it flash by */
+    const MIN_INTRO = 2000;
+    const t0 = (window.__t0 != null) ? window.__t0 : performance.now();
+    const elapsed = performance.now() - t0;
+    if (elapsed >= MIN_INTRO) reveal();
+    else setTimeout(reveal, MIN_INTRO - elapsed);
   }
   introStart = performance.now(); lastInput = performance.now();
   startLoop();
@@ -1312,8 +1324,10 @@ function boot() {
       if (window.__initClassicPage && !window.__classicInited) window.__initClassicPage(true);
     }
   };
-  if (document.readyState === 'complete') setTimeout(ready, 0);
-  else window.addEventListener('load', () => setTimeout(ready, 0), { once: true });
+  /* DOM is already parsed (module scripts are deferred) and three.js is
+     imported at the top of this module, so build the scene immediately
+     instead of waiting for window.load (which blocks on slow images/CSS). */
+  ready();
 }
 boot();
 
