@@ -1,3 +1,5 @@
+var ASSET_BASE = 'https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/';
+
 
 (function(){
   var section = document.getElementById('about');
@@ -185,7 +187,7 @@
   window.__loadHands = function () {
     if (handsLoaded) return;
     handsLoaded = true;
-    img.src = './assets/about/hands.webp';
+    img.src = ASSET_BASE + 'assets/about/hands.webp';
   };
 
   window.addEventListener('resize', function () {
@@ -214,10 +216,10 @@
 /* ----------------------------------------------------------
    Constants / state
    ---------------------------------------------------------- */
-var IMG_A = "./assets/hero/hero-a.webp";
-var IMG_B = "./assets/hero/hero-b.webp";
-var FRAG = {"f1":"./assets/fragments/f1-transformer.webp","f2":"./assets/fragments/f2-attention-matrix.webp","f3":"./assets/fragments/f3-scaling-laws.webp","f4":"./assets/fragments/f4-diffusion.webp","f5":"./assets/fragments/f5-rlhf.webp","f6":"./assets/fragments/f6-next-token.webp","f7":"./assets/fragments/f7-attention-map.webp","f8":"./assets/fragments/f8-embeddings.webp","f9":"./assets/fragments/f9-moe.webp"};
-var PROJ = {"p1":"./assets/projects/p1-openclaw.webp","p2":"./assets/projects/p2-traffic.webp","p3":"./assets/projects/p3-learn2design.webp","p4":"./assets/projects/p4-gemma4.webp","p5":"./assets/projects/p5-vlm-serving.webp","p6":"./assets/projects/p6-enterprise-qa.webp","p7":"./assets/projects/p7-ar-agent.webp","p8":"./assets/projects/p8-patent.webp","p9":"./assets/projects/p9-image-attack.webp","p10":"./assets/projects/p10-aimo.webp"};
+var IMG_A = ASSET_BASE + 'assets/hero/hero-a.webp';
+var IMG_B = ASSET_BASE + 'assets/hero/hero-b.webp';
+var FRAG = {"f1":ASSET_BASE+"assets/fragments/f1-transformer.webp","f2":ASSET_BASE+"assets/fragments/f2-attention-matrix.webp","f3":ASSET_BASE+"assets/fragments/f3-scaling-laws.webp","f4":ASSET_BASE+"assets/fragments/f4-diffusion.webp","f5":ASSET_BASE+"assets/fragments/f5-rlhf.webp","f6":ASSET_BASE+"assets/fragments/f6-next-token.webp","f7":ASSET_BASE+"assets/fragments/f7-attention-map.webp","f8":ASSET_BASE+"assets/fragments/f8-embeddings.webp","f9":ASSET_BASE+"assets/fragments/f9-moe.webp"};
+var PROJ = {"p1":ASSET_BASE+"assets/projects/p1-openclaw.webp","p2":ASSET_BASE+"assets/projects/p2-traffic.webp","p3":ASSET_BASE+"assets/projects/p3-learn2design.webp","p4":ASSET_BASE+"assets/projects/p4-gemma4.webp","p5":ASSET_BASE+"assets/projects/p5-vlm-serving.webp","p6":ASSET_BASE+"assets/projects/p6-enterprise-qa.webp","p7":ASSET_BASE+"assets/projects/p7-ar-agent.webp","p8":ASSET_BASE+"assets/projects/p8-patent.webp","p9":ASSET_BASE+"assets/projects/p9-image-attack.webp","p10":ASSET_BASE+"assets/projects/p10-aimo.webp"};
 var root = document.documentElement;
 var stage = document.getElementById('stage');
 var frame = document.getElementById('frame');
@@ -1326,6 +1328,32 @@ window.__mons = {
   pieces: []
 };
 
+function initHeroGL(){
+  /* the unmask shader is built inside runIntro(), which the planet handoff skips */
+  if (glState || !modelImg || !canvas) return;
+  try {
+    if (!texBImage){
+      texBImage = new Image();
+      texBImage.crossOrigin = 'anonymous';
+    }
+    var readyA = (modelImg.complete && modelImg.naturalWidth)
+      ? Promise.resolve()
+      : new Promise(function(res){
+          modelImg.addEventListener('load', res, { once: true });
+          modelImg.addEventListener('error', res, { once: true });
+        });
+    Promise.all([readyA, preloadImage(texBImage, IMG_B)]).then(function(){
+      if (glState) return;
+      glState = initGL();
+      if (glState){
+        resizeGL();
+        glState.draw(performance.now());
+        model.classList.add('gl');
+      }
+    }).catch(function(){});
+  } catch (e) {}
+}
+
 function initClassicPage(fromPlanet){
   if (window.__classicInited) return;
   window.__classicInited = true;
@@ -1336,10 +1364,12 @@ function initClassicPage(fromPlanet){
     layout();
     revealAll();
     setTimeout(layout, 260);
+    setTimeout(initHeroGL, 0);
     return;
   }
   boot();
   initStory();
+  setTimeout(initHeroGL, 0);
 }
 window.__initClassicPage = initClassicPage;
 

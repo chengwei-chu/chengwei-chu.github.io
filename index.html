@@ -6,12 +6,29 @@
 <title>Chengwei Chu — AI Engineer</title>
 <meta name="description" content="Chengwei Chu — AI application engineer in Shanghai. Agent systems, RAG, multimodal vision, and agent security. Hover to unmask.">
 <meta name="theme-color" content="#E6E8EA">
-<link rel="stylesheet" href="./app.css?v=20261212a">
-<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/app.css?v=20261212b">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/three.module.js"}}</script>
 
-<style id="critical-planet-header">/* first paint: show the planet UI immediately, 3D fades in later */body.planet-mode #planet{opacity:1}.pl-poster{position:absolute;inset:0;overflow:hidden;background:#0a0a10 url("data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBQCdASogABQAPtFWo0uoJKMhsBgMAQAaCWQAuy9/gtApyTxHa9ibNS5R/+39AdDggAAA/uxaPNn42AAHNa2os+OheauHW+kNAJLd2jTswi2ov3pVSZjWe4ZBqyDyW3jaqF0Sdywa6n2t0TKDhMwCTyKCDECNQF0T6Ql1kEVntgN5MOsONXcAAAA=") center/cover no-repeat}.pl-poster img{width:100%;height:100%;object-fit:cover;display:block}#planet-canvas{opacity:0;transition:opacity .7s ease}body.planet-ready #planet-canvas{opacity:1}
+<style id="critical-planet-header">
+body.planet-mode #planet{opacity:1}
+#planet-canvas{opacity:0;transition:opacity .7s ease}
+body.planet-ready #planet-canvas{opacity:1}
 .pl-enter.is-loading{opacity:.6;cursor:progress}
-@media (max-aspect-ratio: 3/4){.pl-poster{background-image:url("data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASoSACAAPtFapU0oJSOiMBgIAQAaCWQAAI9l6OUCPQDsEywrvEvB64YgXgAA/u7uX6Asp4LSTlvi8UCfTmHRYm0T/cgauNKNyno8Vr+ndTHWt/oY6IlD0xVFuzLp4bbK11SL0lV3TuAs15DXPqkOYrJyD9vMKTg5sZt1ZiNDOrbM6Lmfc5ThCnc5YJMqVDDQqNBOyDKr4TQAAA==")}}@media(max-width:700px){.pl-top{flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}.pl-actions{width:100%!important;display:flex!important;justify-content:flex-start!important;gap:6px!important;margin-top:4px!important;overflow:visible!important}.pl-actions .pl-ghost{height:32px!important;padding:0 10px!important;font-size:9px!important;flex:0 1 auto!important}#hdr .nav{left:auto!important;right:8px!important;transform:none!important;gap:9px!important;padding:0 8px!important;max-width:calc(100vw - 84px)!important;justify-content:flex-end!important}#hdr .nav a{font-size:8px!important;letter-spacing:.02em!important}}</style>
+/* red CHENGWEI loader: renders from the HTML alone, before app.css arrives */
+#pl-intro{position:absolute;inset:0;z-index:60;background:#0a0a0f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;pointer-events:none;transition:opacity .75s ease}
+.pl-intro-word{display:flex;font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-weight:900;font-size:clamp(30px,5.4vw,72px);letter-spacing:.05em;color:#e2483d;text-transform:uppercase}
+.pl-intro-word span{opacity:0;transform:translateY(12px);animation:plIn .5s cubic-bezier(.2,.8,.2,1) forwards}
+.pl-intro-word span:nth-child(1){animation-delay:.05s}.pl-intro-word span:nth-child(2){animation-delay:.10s}
+.pl-intro-word span:nth-child(3){animation-delay:.15s}.pl-intro-word span:nth-child(4){animation-delay:.20s}
+.pl-intro-word span:nth-child(5){animation-delay:.25s}.pl-intro-word span:nth-child(6){animation-delay:.30s}
+.pl-intro-word span:nth-child(7){animation-delay:.35s}.pl-intro-word span:nth-child(8){animation-delay:.40s}
+.pl-intro-bar{width:clamp(140px,20vw,240px);height:2px;background:rgba(226,72,61,.22);overflow:hidden}
+.pl-intro-bar i{display:block;height:100%;width:0;background:#e2483d;animation:plBar 1.5s cubic-bezier(.2,.7,.2,1) .35s forwards}
+@keyframes plIn{to{opacity:1;transform:none}}
+@keyframes plBar{to{width:100%}}
+@media(max-width:700px){.pl-top{flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}.pl-actions{width:100%!important;display:flex!important;justify-content:flex-start!important;gap:6px!important;margin-top:4px!important;overflow:visible!important}.pl-actions .pl-ghost{height:32px!important;padding:0 10px!important;font-size:9px!important;flex:0 1 auto!important}#hdr .nav{left:auto!important;right:8px!important;transform:none!important;gap:9px!important;padding:0 8px!important;max-width:calc(100vw - 84px)!important;justify-content:flex-end!important}#hdr .nav a{font-size:8px!important;letter-spacing:.02em!important}}
+</style>
 </head>
 <body>
 <script>
@@ -61,11 +78,11 @@
 })();
 </script>
 <div id="planet" aria-hidden="false">
-  <picture class="pl-poster" aria-hidden="true">
-    <source media="(max-aspect-ratio: 3/4)" srcset="./assets/planet/planet-tall.webp">
-    <img src="./assets/planet/planet-wide.webp" alt="" fetchpriority="high" decoding="async">
-  </picture>
   <canvas id="planet-canvas" role="img" aria-label="An interactive 3D planet with landmarks for About, Research, Projects and Contact"></canvas>
+  <div id="pl-intro" aria-hidden="true">
+    <div class="pl-intro-word"><span>C</span><span>H</span><span>E</span><span>N</span><span>G</span><span>W</span><span>E</span><span>I</span></div>
+    <div class="pl-intro-bar"><i></i></div>
+  </div>
   <header class="pl-top">
     <div class="pl-id"><span class="pl-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>CHENGWEI</b><button type="button" class="pl-lang" id="pl-lang" aria-label="Switch language">中文</button></div>
     <div class="pl-actions">
@@ -130,7 +147,7 @@
       <img id="modelImg"
            crossorigin="anonymous"
            alt="Chengwei Chu — portrait in a white science-fiction helmet with a dark visor"
-           data-src="./assets/hero/hero-a.webp">
+           data-src="https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/assets/hero/hero-a.webp">
       <script>(function(){var m=document.getElementById('modelImg');if(m&&!document.body.classList.contains('planet-mode'))m.src=m.getAttribute('data-src');})();</script>
       <canvas id="gl" aria-hidden="true"></canvas>
     </div>
@@ -444,7 +461,7 @@
     location.href = location.pathname + '?classic=1#about';
   }, true);
 })();</script>
-<script src="./app.js?v=20261212a" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/app.js?v=20261212b" defer></script>
 <script>(function(){
   /* the classic bundle now always loads (small); this shim keeps the
      planet -> classic handoff API and pulls the contour texture on demand */
@@ -452,7 +469,7 @@
   function loadContour(){
     if (document.getElementById('classic-contour')) return;
     var l = document.createElement('link');
-    l.id = 'classic-contour'; l.rel = 'stylesheet'; l.href = './contour.css?v=20261211b';
+    l.id = 'classic-contour'; l.rel = 'stylesheet'; l.href = 'https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/contour.css?v=20261212b';
     document.head.appendChild(l);
   }
   window.__loadApp = function(cb){
@@ -466,7 +483,7 @@
   };
   if (!document.body.classList.contains('planet-mode')) window.__loadApp();
 })();</script>
-<script type="module" src="./planet-app.js?v=20261212a"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/planet-app.js?v=20261212b"></script>
 <noscript><style>#ld,#planet{display:none!important}</style></noscript>
 
 
@@ -480,7 +497,7 @@ try {
     if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
     if (document.getElementById('contour-prefetch')) return;
     var l = document.createElement('link');
-    l.id = 'contour-prefetch'; l.rel = 'prefetch'; l.href = './contour.css?v=20261211b';
+    l.id = 'contour-prefetch'; l.rel = 'prefetch'; l.href = 'https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/contour.css?v=20261212b';
     document.head.appendChild(l);
   }
   setTimeout(warmContour, 1800);
