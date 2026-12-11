@@ -1,4 +1,4 @@
-var ASSET_BASE = 'https://cdn.jsdelivr.net/gh/chengwei-chu/chengwei-chu.github.io@main/';
+var ASSET_BASE = './';
 
 
 (function(){
