@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#E6E8EA">
 <link rel="stylesheet" href="./app.css?v=20261211b">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
-<link rel="modulepreload" href="./planet-app.js?v=20261211c"><link rel="modulepreload" href="./three.module.js">
+<link rel="modulepreload" href="./planet-app.js?v=20261211d"><link rel="modulepreload" href="./three.module.js">
 <style id="critical-planet-header">@media(max-width:700px){.pl-top{flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}.pl-actions{width:100%!important;display:flex!important;justify-content:flex-start!important;gap:6px!important;margin-top:4px!important;overflow:visible!important}.pl-actions .pl-ghost{height:32px!important;padding:0 10px!important;font-size:9px!important;flex:0 1 auto!important}}</style>
 </head>
 <body>
@@ -401,7 +401,7 @@
 
 
 
-<script type="module" src="./planet-app.js?v=20261211c"></script>
+<script type="module" src="./planet-app.js?v=20261211d"></script>
 <noscript><style>#ld,#planet{display:none!important}</style></noscript>
 <script>(function(){
   window.__classicLoaded=false;
@@ -417,7 +417,7 @@
     if(jsReady)return;
     var s=document.getElementById('app-js');
     if(!s){
-      s=document.createElement('script'); s.id='app-js'; s.src='./app.js?v=20261211c';
+      s=document.createElement('script'); s.id='app-js'; s.src='./app.js?v=20261211d';
       s.onload=function(){jsReady=true;fire();};
       s.onerror=function(){window.__appLoadFailed=true;};
       document.body.appendChild(s);
@@ -438,7 +438,7 @@ try {
     var c = navigator.connection;
     if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
     warmed = true;
-    try { fetch('app.js?v=20261211a', { priority: 'low' }).catch(function () {}); } catch (e) {}
+    try { fetch('app.js?v=20261211d', { priority: 'low' }).catch(function () {}); } catch (e) {}
   }
   setTimeout(warmClassic, 1200);
 } catch (e) {}
