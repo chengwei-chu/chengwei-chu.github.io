@@ -1305,9 +1305,33 @@ window.__mons = {
   pieces: []
 };
 
-function start(){
+function initClassicPage(fromPlanet){
+  if (window.__classicInited) return;
+  window.__classicInited = true;
+  if (fromPlanet){
+    if (ld && ld.parentNode) ld.parentNode.removeChild(ld);
+    initStory();
+    layout();
+    revealAll();
+    setTimeout(layout, 260);
+    return;
+  }
   boot();
   initStory();
+}
+window.__initClassicPage = initClassicPage;
+
+function start(){
+  if (window.__fromPlanet){
+    if (document.body.classList.contains('planet-mode')) { window.__classicPending = true; return; }
+    initClassicPage(true);
+    return;
+  }
+  if (document.body.classList.contains('planet-mode')){
+    window.__classicDeferred = true;
+    return;
+  }
+  initClassicPage(false);
 }
 
 if (document.readyState === 'loading'){

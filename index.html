@@ -6,12 +6,12 @@
 <title>Chengwei Chu — AI Engineer</title>
 <meta name="description" content="Chengwei Chu — AI application engineer in Shanghai. Agent systems, RAG, multimodal vision, and agent security. Hover to unmask.">
 <meta name="theme-color" content="#E6E8EA">
-<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./app.css?v=20261211b">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
-<link rel="preload" href="./app.css" as="style"><link rel="modulepreload" href="./planet-app.js"><link rel="modulepreload" href="./three.module.js">
+<link rel="modulepreload" href="./planet-app.js?v=20261211b"><link rel="modulepreload" href="./three.module.js">
+<style id="critical-planet-header">@media(max-width:700px){.pl-top{flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}.pl-actions{width:100%!important;display:flex!important;justify-content:flex-start!important;gap:6px!important;margin-top:4px!important;overflow:visible!important}.pl-actions .pl-ghost{height:32px!important;padding:0 10px!important;font-size:9px!important;flex:0 1 auto!important}}</style>
 </head>
 <body>
-<div id="boot-wait"><span class="bw-dot"></span>正在进入星球</div>
 <script>
 /* decide the opening mode before paint; fall back to classic if the planet cannot run */
 (function(){
@@ -28,7 +28,7 @@
     document.body.classList.remove('planet-mode');
     document.documentElement.classList.remove('planet-mode');
     var pl = document.getElementById('planet'); if (pl) pl.style.display = 'none';
-    var ld = document.getElementById('ld'); if (ld) ld.style.display = 'none'; var bw=document.getElementById('boot-wait'); if (bw) bw.style.display='none';
+    var ld = document.getElementById('ld'); if (ld) ld.style.display = 'none';
   };
   if (usePlanet) {
     document.body.classList.add('planet-mode');
@@ -38,15 +38,10 @@
     window.addEventListener('error', function(){ setTimeout(window.__planetFallback, 60); }, true);
     window.addEventListener('unhandledrejection', function(){ setTimeout(window.__planetFallback, 60); });
   } catch (e) {}
-  setTimeout(function(){if(document.body.classList.contains('planet-ready'))return;var b=document.getElementById('boot-wait');if(b)b.textContent='网络较慢，仍在加载 3D 星球…';},9000);
 })();
 </script>
 <div id="planet" aria-hidden="false">
   <canvas id="planet-canvas" role="img" aria-label="An interactive 3D planet with landmarks for About, Research, Projects and Contact"></canvas>
-  <div id="pl-intro" aria-hidden="true">
-    <div class="pl-intro-word"><span>C</span><span>H</span><span>E</span><span>N</span><span>G</span><span>W</span><span>E</span><span>I</span></div>
-    <div class="pl-intro-bar"><i></i></div>
-  </div>
   <header class="pl-top">
     <div class="pl-id"><span class="pl-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>CHENGWEI</b><button type="button" class="pl-lang" id="pl-lang" aria-label="Switch language">中文</button></div>
     <div class="pl-actions">
@@ -406,8 +401,47 @@
 
 
 
-<script type="module" src="./planet-app.js"></script>
+<script type="module" src="./planet-app.js?v=20261211b"></script>
 <noscript><style>#ld,#planet{display:none!important}</style></noscript>
-<script>(function(){window.__classicLoaded=false;function loadApp(cb){if(window.__classicLoaded){if(cb)cb();return;}var s=document.getElementById("app-js");if(!s){s=document.createElement("script");s.id="app-js";s.src="./app.js";s.onload=function(){window.__classicLoaded=true;if(window.__appRetry){var f=window.__appRetry;window.__appRetry=null;f();}};window.__appRetry=cb||null;document.body.appendChild(s);}else if(cb){window.__appRetry=cb;}}window.__loadApp=function(cb){loadApp(cb);};if(!document.body.classList.contains("planet-mode"))loadApp();})();</script>
+<script>(function(){
+  window.__classicLoaded=false;
+  var cssReady=true, jsReady=false, waitingCb=null, started=false;
+  function fire(){
+    if(started||!cssReady||!jsReady)return;
+    started=true; window.__classicLoaded=true;
+    var cb=waitingCb; waitingCb=null; if(cb)cb();
+  }
+  function loadCss(){ /* full app.css already loaded; contour texture only for classic */
+    if(!document.getElementById('classic-contour')){var l=document.createElement('link');l.id='classic-contour';l.rel='stylesheet';l.href='./contour.css?v=20261211b';document.head.appendChild(l);} cssReady=true; }
+  function loadJs(){
+    if(jsReady)return;
+    var s=document.getElementById('app-js');
+    if(!s){
+      s=document.createElement('script'); s.id='app-js'; s.src='./app.js?v=20261211b';
+      s.onload=function(){jsReady=true;fire();};
+      s.onerror=function(){window.__appLoadFailed=true;};
+      document.body.appendChild(s);
+    } else jsReady=true;
+  }
+  window.__loadApp=function(cb){ if(cb)waitingCb=cb; loadCss(); loadJs(); fire(); };
+  if(!document.body.classList.contains('planet-mode')) window.__loadApp();
+})();</script>
+
+<script id="idle-prefetch-classic">/* low-priority warm-up for classic, only after planet is ready */
+try {
+  var warmed = false;
+  function warmClassic() {
+    if (warmed) return;
+    var b = document.body;
+    if (!b.classList.contains('planet-mode')) return;
+    if (!b.classList.contains('planet-ready')) { setTimeout(warmClassic, 400); return; }
+    var c = navigator.connection;
+    if (c && (c.saveData || c.effectiveType === '2g' || c.effectiveType === 'slow-2g')) return;
+    warmed = true;
+    try { fetch('app.js?v=20261211a', { priority: 'low' }).catch(function () {}); } catch (e) {}
+  }
+  setTimeout(warmClassic, 1200);
+} catch (e) {}
+</script>
 </body>
 </html>
