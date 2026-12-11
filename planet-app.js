@@ -6,6 +6,8 @@
    ============================================================ */
 import * as THREE from 'three';
 
+window.__planetUI = true;
+
 const D2R = Math.PI / 180;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -647,6 +649,7 @@ const el = (id) => document.getElementById(id);
 let started = false, renderer, scene, camera, world, anim = [], pick = [], labels = [], canvas, labelBox;
 let hero, heroParts = {}, boatFollow = null, boatY = 0;
 let mode = 'intro'; // intro | play | travel
+let pendingWalk = false; /* an early tap before the 3D is ready */
 let clock, time = 0, rafId = 0, running = false, lastRender = 0;
 let introStart = 0, lastInput = 0, walk = 0, near = null;
 let introFly = 0, introPlayed = false, growT = 0;
@@ -1149,8 +1152,8 @@ function enterClassic() {
 function enterPlanet() {
   var plEl = el('planet'); if (plEl) plEl.style.display = '';
   if (!started) { try { init(); } catch (err) { console.error('[planet]', err); document.body.classList.remove('planet-mode'); return; } }
-  document.body.classList.remove('planet-leaving', 'planet-card');
-  document.body.classList.add('planet-mode');
+  document.body.classList.remove('planet-leaving', 'planet-card', 'planet-fallback');
+  document.body.classList.add('planet-mode', 'planet-ready');
   document.documentElement.classList.add('planet-mode');
   closeCard();
   el('planet')?.classList.add('is-ready');
@@ -1263,7 +1266,17 @@ document.addEventListener('click', (ev) => {
   if (p) { ev.preventDefault(); sceneSaved = null; enterPlanet(); return; }
   const c = ev.target.closest && ev.target.closest('[data-classic]');
   if (c) { ev.preventDefault(); enterClassic(c.dataset.classic); }
-  const b = ev.target.closest && ev.target.closest('#pl-begin'); if (b) { ev.preventDefault(); startWalk(); }
+  const b = ev.target.closest && ev.target.closest('#pl-begin');
+  if (b) {
+    ev.preventDefault();
+    if (!document.body.classList.contains('planet-ready')) {
+      pendingWalk = true;
+      b.classList.add('is-loading');
+      b.setAttribute('aria-busy', 'true');
+      return;
+    }
+    startWalk();
+  }
   const pb = ev.target.closest && ev.target.closest('#pl-places-btn');
   if (pb) { ev.preventDefault(); const box = el('pl-places'); if (box) box.hidden = !box.hidden; return; }
   const nb = ev.target.closest && ev.target.closest('#pl-near');
@@ -1279,8 +1292,25 @@ function boot() {
   if (!body.classList.contains('planet-mode')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { body.classList.remove('planet-mode'); return; }
   const ready = () => {
-    try { init(); body.classList.add('planet-ready'); el('planet').classList.add('is-ready'); }
-    catch (err) { console.error('[planet] failed', err); body.classList.remove('planet-mode'); }
+    try {
+      init();
+      body.classList.add('planet-ready');
+      el('planet').classList.add('is-ready');
+      if (window.__pendingWalk) { pendingWalk = true; window.__pendingWalk = false; }
+      if (pendingWalk) {
+        pendingWalk = false;
+        const btn = el('pl-begin');
+        if (btn) { btn.classList.remove('is-loading'); btn.removeAttribute('aria-busy'); }
+        startWalk();
+      }
+    }
+    catch (err) {
+      console.error('[planet] failed', err);
+      body.classList.remove('planet-mode');
+      document.documentElement.classList.remove('planet-mode');
+      const pl = el('planet'); if (pl) pl.style.display = 'none';
+      if (window.__initClassicPage && !window.__classicInited) window.__initClassicPage(true);
+    }
   };
   if (document.readyState === 'complete') setTimeout(ready, 0);
   else window.addEventListener('load', () => setTimeout(ready, 0), { once: true });

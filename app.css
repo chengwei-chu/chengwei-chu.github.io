@@ -1032,7 +1032,7 @@ body.planet-entered #planet-labels{animation:plFade .9s ease .45s both}
 @keyframes plFade{from{opacity:0}to{opacity:1}}
 
 /* walking + places UI */
-.pl-actions{display:flex;gap:8px;align-items:center;position:relative;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s}
+.pl-actions{display:flex;gap:8px;align-items:center;position:relative;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
 body.planet-play .pl-actions{opacity:1;visibility:visible}
 .pl-places{
   position:absolute;right:0;top:calc(100% + 10px);z-index:6;min-width:248px;padding:6px;
@@ -1172,3 +1172,6 @@ html.rm #planet,html.rm #planet *{transition:none !important}
 body.planet-mode #boot-wait{display:flex}
 body.planet-ready #boot-wait{display:none}
 body.planet-mode #planet{opacity:1!important}
+
+/* overview must always expose Places / Classic; Orbit is toggled by JS */
+body.planet-mode #planet .pl-actions{opacity:1 !important;visibility:visible !important}
