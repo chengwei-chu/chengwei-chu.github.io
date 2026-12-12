@@ -29,9 +29,10 @@ body.planet-ready #planet-canvas{opacity:1}
 .pl-intro-word span:nth-child(5){animation-delay:.25s}.pl-intro-word span:nth-child(6){animation-delay:.30s}
 .pl-intro-word span:nth-child(7){animation-delay:.35s}.pl-intro-word span:nth-child(8){animation-delay:.40s}
 .pl-intro-bar{width:clamp(140px,20vw,240px);height:2px;background:rgba(226,72,61,.22);overflow:hidden}
-.pl-intro-bar i{display:block;height:100%;width:0;background:#e2483d;animation:plBar 1.5s cubic-bezier(.2,.7,.2,1) .35s forwards}
+.pl-intro-bar i{display:block;height:100%;width:0;background:#e2483d;animation:plBar 1.5s cubic-bezier(.2,.7,.2,1) .35s forwards,plPulse 1.4s ease-in-out 2.2s infinite}
 @keyframes plIn{to{opacity:1;transform:none}}
 @keyframes plBar{to{width:100%}}
+@keyframes plPulse{50%{opacity:.35}}
 @media(max-width:700px){.pl-top{flex-wrap:wrap!important;gap:6px!important;align-items:flex-start!important}.pl-actions{width:100%!important;display:flex!important;justify-content:flex-start!important;gap:6px!important;margin-top:4px!important;overflow:visible!important}.pl-actions .pl-ghost{height:32px!important;padding:0 10px!important;font-size:9px!important;flex:0 1 auto!important}#hdr .nav{left:auto!important;right:8px!important;transform:none!important;gap:9px!important;padding:0 8px!important;max-width:calc(100vw - 84px)!important;justify-content:flex-end!important}#hdr .nav a{font-size:8px!important;letter-spacing:.02em!important}.pl-copy{left:16px;right:16px;bottom:52px;max-width:none}.pl-copy h1{font-size:clamp(44px,13vw,64px)}}
 </style>
 <script>
@@ -94,12 +95,14 @@ body.planet-ready #planet-canvas{opacity:1}
       setTimeout(window.__planetFallback, 60);
     }, true);
     window.addEventListener('unhandledrejection', function(){ setTimeout(window.__planetFallback, 60); });
-    /* if the 3D bundle never arrives, fall back to the classic page */
+    /* only a hang-guard: slow-but-progressing downloads must be allowed to
+       finish and render the planet, so this is generous. Real failures are
+       handled above (module onerror) and inside planet-app.js (init catch). */
     setTimeout(function(){
       if (document.body.classList.contains('planet-mode') && !document.body.classList.contains('planet-ready')) {
         window.__planetFallback();
       }
-    }, 30000);
+    }, 90000);
   } catch (e) {}
 })();
 </script>

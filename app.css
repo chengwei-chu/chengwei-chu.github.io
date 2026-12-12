@@ -1022,9 +1022,10 @@ body.planet-play #pl-overview{display:inline-flex}
 .pl-intro-word span:nth-child(5){animation-delay:.25s}.pl-intro-word span:nth-child(6){animation-delay:.30s}
 .pl-intro-word span:nth-child(7){animation-delay:.35s}.pl-intro-word span:nth-child(8){animation-delay:.40s}
 .pl-intro-bar{width:clamp(140px,20vw,240px);height:2px;background:rgba(226,72,61,.22);overflow:hidden}
-.pl-intro-bar i{display:block;height:100%;width:0;background:#e2483d;animation:plBar 1.5s cubic-bezier(.2,.7,.2,1) .35s forwards}
+.pl-intro-bar i{display:block;height:100%;width:0;background:#e2483d;animation:plBar 1.5s cubic-bezier(.2,.7,.2,1) .35s forwards,plPulse 1.4s ease-in-out 2.2s infinite}
 @keyframes plIn{to{opacity:1;transform:none}}
 @keyframes plBar{to{width:100%}}
+@keyframes plPulse{50%{opacity:.35}}
 body.planet-flying .pl-top,body.planet-flying .pl-copy,body.planet-flying #planet-labels{opacity:0;pointer-events:none;transition:none}
 body.planet-entered .pl-copy{animation:plGrow .95s cubic-bezier(.2,.7,.2,1) both}
 body.planet-entered #planet-labels{animation:plFade .9s ease .45s both}
